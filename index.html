@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquiplast · Mantenimiento y equipo periférico para la industria del plástico</title>
+    <meta
+      name="description"
+      content="Mantenimiento preventivo y correctivo de equipo periférico para la industria del plástico en Apodaca, N.L.: molinos, secadores, chillers, termorreguladores, mezcladores, refacciones e instalación."
+    />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="assets/vendor/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta property="og:title" content="Maquiplast · Mantenimiento y equipo periférico" />
+    <meta
+      property="og:description"
+      content="Mantenimiento preventivo y correctivo, refacciones e instalación de equipo periférico para plantas de plástico. Apodaca, N.L."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/instalacion.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Maquiplast",
+        "legalName": "Maquinaria Plástica y Afilados S.A. de C.V.",
+        "description": "Mantenimiento preventivo y correctivo de equipo periférico para la industria del plástico, refacciones e instalación.",
+        "telephone": "+52 81 2110 3298",
+        "email": "soporte@maquiplast.com",
+        "url": "https://maquiplast.com/",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Mariano+Matamoros+714%2C+Centro%2C+Apodaca%2C+N.L.%2C+66600",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Mariano Matamoros 714, Centro",
+          "addressLocality": "Apodaca",
+          "addressRegion": "N.L.",
+          "postalCode": "66600",
+          "addressCountry": "MX"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="bg__grid"></div>
+      <div class="bg__glow bg__glow--red"></div>
+      <div class="bg__glow bg__glow--blue"></div>
+      <div class="bg__noise"></div>
+    </div>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" />
+        <path d="M9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24">
+        <path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z" />
+      </symbol>
+      <symbol id="i-blade" viewBox="0 0 24 24">
+        <path d="M4 20h4L20 8l-4-4L4 16v4z" />
+        <path d="M12 8l4 4" />
+      </symbol>
+      <symbol id="i-recycle" viewBox="0 0 24 24">
+        <path d="M4.5 9A8 8 0 0 1 18 6.4L20 8.5" />
+        <path d="M19.5 15A8 8 0 0 1 6 17.6L4 15.5" />
+        <path d="M20 4.5v4h-4" />
+        <path d="M4 19.5v-4h4" />
+      </symbol>
+      <symbol id="i-power" viewBox="0 0 24 24">
+        <path d="M12 3v9" />
+        <path d="M7.1 6.1a7 7 0 1 0 9.8 0" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6c-2-1.5-4-2-7-2v14c3 0 5 .5 7 2 2-1.5 4-2 7-2V4c-3 0-5 .5-7 2z" />
+        <path d="M12 6v14" />
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M14.8 9.2l-2 5.6-5.6 2 2-5.6 5.6-2z" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16" />
+        <path d="M14 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="M22 6l-10 7L2 6" />
+      </symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="i-telegram" viewBox="50 68 144 144">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M57.94 126.648q55.98-24.384 74.64-32.152c35.56-14.786 42.94-17.354 47.76-17.441c1.06-.017 3.42.245 4.96 1.49c1.28 1.05 1.64 2.47 1.82 3.467c.16.996.38 3.266.2 5.038c-1.92 20.24-10.26 69.356-14.5 92.026c-1.78 9.592-5.32 12.808-8.74 13.122c-7.44.684-13.08-4.912-20.28-9.63c-11.26-7.386-17.62-11.982-28.56-19.188c-12.64-8.328-4.44-12.906 2.76-20.386c1.88-1.958 34.64-31.748 35.26-34.45c.08-.338.16-1.598-.6-2.262c-.74-.666-1.84-.438-2.64-.258c-1.14.256-19.12 12.152-54 35.686c-5.1 3.508-9.72 5.218-13.88 5.128c-4.56-.098-13.36-2.584-19.9-4.708c-8-2.606-14.38-3.984-13.82-8.41c.28-2.304 3.46-4.662 9.52-7.072"
+        />
+      </symbol>
+      <symbol id="i-up" viewBox="0 0 24 24">
+        <path d="M12 19V5" />
+        <path d="M6 11l6-6 6 6" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="header">
+      <div class="shell header__inner">
+        <a class="brand" href="#inicio" aria-label="Maquiplast, inicio">
+          <img class="brand__mark" src="assets/logo-marca.png" alt="" width="36" height="36" />
+          <span class="brand__name">Maquiplast</span>
+        </a>
+
+        <nav class="nav" aria-label="Secciones">
+          <a href="#servicios">Servicios</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#refacciones">Refacciones</a>
+          <a href="#instalacion">Instalación</a>
+          <a href="#representamos">Representamos</a>
+          <a href="#consejos">Consejos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="header__phone" href="tel:+528121103298">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+            81 2110 3298
+          </a>
+          <a class="btn btn--primary btn--sm" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20de%20mantenimiento%20para%20mi%20planta." target="_blank" rel="noopener">Solicitar servicio</a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <nav aria-label="Secciones en móvil">
+          <a href="#servicios">Servicios</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#refacciones">Refacciones</a>
+          <a href="#instalacion">Instalación</a>
+          <a href="#representamos">Representamos</a>
+          <a href="#consejos">Consejos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="mobile-menu__actions">
+          <a class="btn btn--primary" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20de%20mantenimiento%20para%20mi%20planta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn--ghost" href="https://t.me/MaquiplastComercialBot" target="_blank" rel="noopener">Escribir por Telegram</a>
+          <a class="btn btn--ghost" href="tel:+528121103298">Llamar 81 2110 3298</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="inicio">
+        <div class="shell hero__shell">
+          <div class="hero__top">
+            <p class="badge reveal">
+              <span class="badge__dot"></span>
+              Apodaca, N.L. · Industria del plástico
+            </p>
+            <h1 class="hero__title">
+              <span class="word" style="--i: 0"><span>Mantenimiento</span></span>
+              <span class="word" style="--i: 1"><span>y</span></span><br />
+              <span class="word" style="--i: 2"><span>equipo</span></span>
+              <span class="word word--accent" style="--i: 3"><span>periférico</span></span><br />
+              <span class="word" style="--i: 4"><span>para</span></span>
+              <span class="word" style="--i: 5"><span>plantas</span></span>
+              <span class="word" style="--i: 6"><span>de</span></span>
+              <span class="word" style="--i: 7"><span>plástico</span></span>
+            </h1>
+          </div>
+
+          <div class="hero__bottom">
+            <div class="hero__copy reveal" style="--d: 260ms">
+              <p class="hero__lead">
+                Preventivo y correctivo, refacciones e instalación de equipo periférico. Aprovecha al máximo
+                los recursos de tu planta: equipo, procesos y conocimiento.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20de%20mantenimiento%20para%20mi%20planta." target="_blank" rel="noopener">
+                  Solicitar servicio
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+                <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+              </div>
+              <div class="hero__equipment">
+                <span class="hero__equipment-label">Equipo que atendemos</span>
+                <ul class="chips">
+                  <li>Molinos</li>
+                  <li>Secadores</li>
+                  <li>Termorreguladores</li>
+                  <li>Chillers</li>
+                  <li>Mezcladores</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="schematic reveal" id="schematic" style="--d: 340ms">
+              <div class="schematic__head">
+                <p class="schematic__title" id="schematicTitle">Sistema de equipo periférico</p>
+                <span class="schematic__tag">esquema</span>
+              </div>
+
+              <svg class="schematic__svg" viewBox="0 0 640 400" role="img" aria-labelledby="schematicTitle schematicDesc">
+                <title id="schematicDesc">
+                  Esquema de una línea de equipo periférico con silo, secador, mezclador, chiller, molino y
+                  máquina de inyección, unidos por el flujo de material y el agua de enfriamiento
+                </title>
+                <defs>
+                  <pattern id="blueprint" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M32 0H0V32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                  </pattern>
+                  <marker id="arrow" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M1 1.2L6 4l-5 2.8z" fill="#ff6a5c" stroke="none" />
+                  </marker>
+                </defs>
+
+                <rect width="640" height="400" fill="url(#blueprint)" />
+
+                <g class="flows" aria-hidden="true">
+                  <path class="flow flow--material" d="M98 96V178" marker-end="url(#arrow)" />
+                  <path class="flow flow--material" d="M168 208C204 208 214 160 250 140" marker-end="url(#arrow)" />
+                  <path class="flow flow--material" d="M390 138C424 142 446 172 470 190" marker-end="url(#arrow)" />
+                  <path class="flow flow--material" d="M168 348C210 340 226 236 250 166" marker-end="url(#arrow)" />
+                  <path class="flow flow--water" d="M390 298C426 296 448 246 470 214" marker-end="url(#arrow)" />
+                </g>
+
+                <g class="node" transform="translate(28 40)">
+                  <rect class="node__box" width="140" height="56" rx="9" />
+                  <g class="node__icon" transform="translate(12 17) scale(0.8)">
+                    <path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" />
+                    <ellipse cx="12" cy="6" rx="7" ry="2.5" />
+                  </g>
+                  <text class="node__label" x="44" y="26">Silo</text>
+                  <text class="node__sub" x="44" y="42">resina</text>
+                </g>
+
+                <g class="node" transform="translate(28 180)">
+                  <rect class="node__box" width="140" height="56" rx="9" />
+                  <g class="node__icon" transform="translate(12 17) scale(0.8)">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M8 9c1.5-2 3 2 4.5 0S16 7 16 9M8 14c1.5-2 3 2 4.5 0S16 12 16 14" />
+                  </g>
+                  <text class="node__label" x="44" y="26">Secador</text>
+                  <text class="node__sub" x="44" y="42">aire caliente</text>
+                </g>
+
+                <g class="node" transform="translate(28 320)">
+                  <rect class="node__box" width="140" height="56" rx="9" />
+                  <g class="node__icon" transform="translate(12 17) scale(0.8)">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 8v8M8 12h8" />
+                  </g>
+                  <text class="node__label" x="44" y="26">Molino</text>
+                  <text class="node__sub" x="44" y="42">recuperación</text>
+                </g>
+
+                <g class="node" transform="translate(250 110)">
+                  <rect class="node__box" width="140" height="56" rx="9" />
+                  <g class="node__icon" transform="translate(12 17) scale(0.8)">
+                    <path d="M6 4h12v10a6 6 0 0 1-12 0V4z" />
+                    <path d="M12 7v7M9 11l3 3 3-3" />
+                  </g>
+                  <text class="node__label" x="44" y="26">Mezclador</text>
+                  <text class="node__sub" x="44" y="42">dosificación</text>
+                </g>
+
+                <g class="node" transform="translate(250 270)">
+                  <rect class="node__box" width="140" height="56" rx="9" />
+                  <g class="node__icon" transform="translate(12 17) scale(0.8)">
+                    <rect x="4" y="4" width="16" height="16" rx="3" />
+                    <path d="M12 7v10M8 9l8 6M16 9l-8 6" />
+                  </g>
+                  <text class="node__label" x="44" y="26">Chiller</text>
+                  <text class="node__sub" x="44" y="42">agua fría</text>
+                </g>
+
+                <g class="node node--machine" transform="translate(470 160)">
+                  <rect class="node__box" width="150" height="76" rx="9" />
+                  <g class="node__icon" transform="translate(12 26) scale(0.8)">
+                    <rect x="3" y="7" width="18" height="10" rx="2" />
+                    <rect x="6" y="10" width="5" height="4" />
+                    <path d="M14 12h4M12 17v3" />
+                  </g>
+                  <text class="node__label" x="44" y="34">Máquina</text>
+                  <text class="node__sub" x="44" y="50">de inyección</text>
+                </g>
+              </svg>
+
+              <figcaption class="schematic__foot">
+                <ul class="legend">
+                  <li><span class="legend__line legend__line--material"></span>Material</li>
+                  <li><span class="legend__line legend__line--water"></span>Agua de enfriamiento</li>
+                </ul>
+                <ol class="schematic__rows">
+                  <li>
+                    <span class="schematic__row-label">Material</span>
+                    <span class="schematic__row-chain">Silo → Secador → Mezclador → Máquina</span>
+                  </li>
+                  <li>
+                    <span class="schematic__row-label">Enfriamiento</span>
+                    <span class="schematic__row-chain">Chiller → Máquina</span>
+                  </li>
+                  <li>
+                    <span class="schematic__row-label">Recuperación</span>
+                    <span class="schematic__row-chain">Molino → Mezclador</span>
+                  </li>
+                </ol>
+                <p class="schematic__note">Mantenimiento preventivo y correctivo en toda la línea.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Molinos</span><span class="marquee__dot"></span>
+          <span>Secadores</span><span class="marquee__dot"></span>
+          <span>Termorreguladores</span><span class="marquee__dot"></span>
+          <span>Chillers</span><span class="marquee__dot"></span>
+          <span>Mezcladores</span><span class="marquee__dot"></span>
+          <span>Dosificadores</span><span class="marquee__dot"></span>
+          <span>Silos</span><span class="marquee__dot"></span>
+          <span>Transporte de material</span><span class="marquee__dot"></span>
+          <span>Molinos</span><span class="marquee__dot"></span>
+          <span>Secadores</span><span class="marquee__dot"></span>
+          <span>Termorreguladores</span><span class="marquee__dot"></span>
+          <span>Chillers</span><span class="marquee__dot"></span>
+          <span>Mezcladores</span><span class="marquee__dot"></span>
+          <span>Dosificadores</span><span class="marquee__dot"></span>
+          <span>Silos</span><span class="marquee__dot"></span>
+          <span>Transporte de material</span><span class="marquee__dot"></span>
+        </div>
+      </div>
+
+      <section class="section" id="empresa">
+        <span class="section__num" aria-hidden="true">01</span>
+        <div class="shell split">
+          <div class="split__text reveal">
+            <p class="eyebrow">01 · La empresa</p>
+            <h2>Una empresa mexicana dedicada al equipo para la industria del plástico</h2>
+          </div>
+          <div class="split__body reveal" style="--d: 120ms">
+            <p class="lead">
+              Nuestra vocación es conseguir las mejores soluciones para las necesidades de equipo de
+              nuestros clientes, en la industria del plástico y en equipos de agua.
+            </p>
+            <p>
+              La experiencia de nuestro personal, la atención al detalle y la solución de situaciones
+              únicas nos han ganado la confianza de nuevos clientes.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Base</dt>
+                <dd>Apodaca, Nuevo León</dd>
+              </div>
+              <div>
+                <dt>Atendemos</dt>
+                <dd>Industria del plástico y equipos de agua</dd>
+              </div>
+              <div>
+                <dt>Servicios</dt>
+                <dd>Mantenimiento, refacciones e instalación</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="servicios">
+        <span class="section__num" aria-hidden="true">02</span>
+        <div class="shell">
+          <header class="section__head reveal">
+            <p class="eyebrow">02 · Servicios</p>
+            <h2>Servicios para la industria del plástico</h2>
+            <p class="section__lead">
+              Ocho servicios para mantener el equipo periférico de tu planta en operación.
+            </p>
+          </header>
+
+          <div class="services">
+            <article class="service reveal" style="--d: 0ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-shield" /></svg>
+              <h3>Mantenimiento preventivo</h3>
+              <p>Rutinas programadas para conservar el equipo en operación y reducir paros.</p>
+            </article>
+            <article class="service reveal" style="--d: 60ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-wrench" /></svg>
+              <h3>Mantenimiento correctivo</h3>
+              <p>Diagnóstico y reparación de fallas en el equipo periférico de tu línea.</p>
+            </article>
+            <article class="service reveal" style="--d: 120ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-droplet" /></svg>
+              <h3>Equipos de agua</h3>
+              <p>Sistemas de agua fría para el enfriamiento de tus procesos.</p>
+            </article>
+            <article class="service reveal" style="--d: 180ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-blade" /></svg>
+              <h3>Afilado de cuchillas</h3>
+              <p>Afilado para molinos, con refrigerante y el ángulo de corte correcto.</p>
+            </article>
+            <article class="service reveal" style="--d: 0ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-recycle" /></svg>
+              <h3>Reciclado</h3>
+              <p>Equipo y soluciones para recuperar el material de tu proceso.</p>
+            </article>
+            <article class="service reveal" style="--d: 60ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-power" /></svg>
+              <h3>Arranque</h3>
+              <p>Puesta en marcha de equipo nuevo o recién intervenido.</p>
+            </article>
+            <article class="service reveal" style="--d: 120ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-book" /></svg>
+              <h3>Capacitación</h3>
+              <p>Preparación del personal de planta para operar y cuidar sus equipos.</p>
+            </article>
+            <article class="service reveal" style="--d: 180ms">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-compass" /></svg>
+              <h3>Asesoría</h3>
+              <p>Acompañamiento para elegir equipo y resolver necesidades de proceso.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="especialidades">
+        <span class="section__num" aria-hidden="true">03</span>
+        <div class="shell split">
+          <div class="split__text reveal">
+            <p class="eyebrow">03 · Especialidades</p>
+            <h2>Especialistas en equipo periférico</h2>
+            <p class="split__lead">
+              Mantenimiento preventivo y correctivo a molinos, secadores, termorreguladores, chillers,
+              mezcladores y más equipo de tu línea.
+            </p>
+
+            <ul class="tag-list" aria-label="Equipo que atendemos">
+              <li>Molinos</li>
+              <li>Secadores</li>
+              <li>Termorreguladores</li>
+              <li>Chillers</li>
+              <li>Mezcladores</li>
+              <li class="is-more">y más equipo periférico</li>
+            </ul>
+
+            <a class="link-arrow" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20mantenimiento%20de%20equipo%20perif%C3%A9rico." target="_blank" rel="noopener">
+              Solicitar mantenimiento
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+
+          <figure class="figure reveal" style="--d: 140ms">
+            <div class="compare" id="compare" style="--p: 50%">
+              <img loading="lazy" decoding="async" class="compare__img" src="assets/molino-despues.jpg" alt="Molino después de la reparación" width="396" height="300" />
+              <div class="compare__top">
+                <img loading="lazy" decoding="async" class="compare__img" src="assets/molino-antes.jpg" alt="Molino antes de la reparación" width="390" height="300" />
+              </div>
+              <span class="compare__handle"><span class="compare__knob"></span></span>
+              <span class="compare__tag compare__tag--a">Antes</span>
+              <span class="compare__tag compare__tag--b">Después</span>
+              <input
+                class="compare__range"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                step="0.5"
+                aria-label="Comparar el molino antes y después de la reparación"
+              />
+            </div>
+            <figcaption>Reparación de molino en taller · arrastra para comparar</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="refacciones">
+        <span class="section__num" aria-hidden="true">04</span>
+        <div class="shell split split--reverse">
+          <figure class="figure reveal tilt" style="--d: 120ms">
+            <div class="parts-card">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="assets/refacciones.png"
+                alt="Refacciones para equipo periférico: cuchillas, filtros, resistencias, sellos y manómetros"
+                width="796"
+                height="463"
+              />
+            </div>
+            <figcaption>Refacciones de línea para equipo periférico</figcaption>
+          </figure>
+
+          <div class="split__text reveal">
+            <p class="eyebrow">04 · Refacciones</p>
+            <h2>Refacciones para equipo periférico</h2>
+            <p class="split__lead">
+              Componentes para mantener tu equipo en operación y reponer lo que el trabajo desgasta.
+            </p>
+
+            <ul class="check-list">
+              <li>Refacciones para equipo periférico</li>
+              <li>Sellos mecánicos</li>
+              <li>Cribas</li>
+              <li>Cuchillas</li>
+              <li>Filtros</li>
+              <li>Resistencias</li>
+              <li>Termopares</li>
+              <li>Manómetros</li>
+              <li>Válvulas de gas caliente</li>
+            </ul>
+
+            <a class="link-arrow" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20cotizar%20refacciones%20para%20equipo%20perif%C3%A9rico." target="_blank" rel="noopener">
+              Cotizar refacciones
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="instalacion">
+        <span class="section__num" aria-hidden="true">05</span>
+        <div class="shell">
+          <header class="section__head reveal">
+            <p class="eyebrow">05 · Instalación</p>
+            <h2>Instalación de equipo y sistemas</h2>
+            <p class="section__lead">
+              Montaje de equipo periférico y de los sistemas que alimentan tu línea de producción.
+            </p>
+          </header>
+
+          <figure class="figure install-figure reveal">
+            <img
+              loading="lazy"
+              decoding="async"
+              class="install__photo"
+              src="assets/instalacion.jpg"
+              alt="Nave industrial con máquinas de inyección y sistemas de transporte de material"
+              width="1024"
+              height="382"
+            />
+            <figcaption>Sistemas instalados en planta</figcaption>
+          </figure>
+
+          <div class="install__body reveal" style="--d: 100ms">
+            <ul class="check-list check-list--four">
+              <li>Equipo periférico</li>
+              <li>Sistemas de agua fría</li>
+              <li>Silos</li>
+              <li>Molinos</li>
+              <li>Chillers</li>
+              <li>Mezcladores</li>
+              <li>Secadores centrales o al lado de la máquina</li>
+              <li>Sistemas centralizados de transporte de material</li>
+            </ul>
+            <a class="link-arrow" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20cotizar%20una%20instalaci%C3%B3n%20de%20equipo." target="_blank" rel="noopener">
+              Cotizar instalación
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="representamos">
+        <span class="section__num" aria-hidden="true">06</span>
+        <div class="shell">
+          <header class="section__head reveal">
+            <p class="eyebrow">06 · Representación</p>
+            <h2>Representamos marcas de equipo periférico</h2>
+            <p class="section__lead">
+              Equipos, controladores y medición para el proceso de inyección y extrusión.
+            </p>
+          </header>
+
+          <div class="brands">
+            <article class="brand-card reveal" style="--d: 0ms">
+              <div class="logo-tile">
+                <img src="assets/marca-aec.png" alt="AEC" width="180" height="45" />
+              </div>
+              <h3>Equipos</h3>
+              <ul class="plain-list">
+                <li>Mezcladores</li>
+                <li>Chillers</li>
+                <li>Termorreguladores</li>
+                <li>Dosificadores</li>
+                <li>Secadores</li>
+                <li>Molinos</li>
+                <li>Transporte centralizado</li>
+              </ul>
+            </article>
+
+            <article class="brand-card reveal" style="--d: 80ms">
+              <div class="logo-tile">
+                <img src="assets/marca-eurotherm.png" alt="Eurotherm by Schneider Electric" width="180" height="67" />
+              </div>
+              <h3>Controladores</h3>
+              <ul class="plain-list">
+                <li>Controladores de temperatura</li>
+                <li>Controladores de presión de masa fundida</li>
+                <li>Indicadores de temperatura y presión</li>
+              </ul>
+            </article>
+
+            <article class="brand-card reveal" style="--d: 160ms">
+              <div class="logo-tile">
+                <img src="assets/marca-dynisco.png" alt="Dynisco" width="180" height="38" />
+              </div>
+              <h3>Extrusión</h3>
+              <ul class="plain-list">
+                <li>Toma el control de tu extrusor</li>
+                <li>Transductores de presión y masa fundida</li>
+                <li>Libres 100% de mercurio</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="support reveal">
+            <p class="support__label">Damos soporte técnico a equipo de diversas marcas</p>
+            <ul class="logo-row">
+              <li><img src="assets/marca-sterling.png" alt="Sterling" height="22" /></li>
+              <li><img src="assets/marca-cumberland.png" alt="Cumberland" height="22" /></li>
+              <li><img src="assets/marca-aec.png" alt="AEC" height="22" /></li>
+              <li><img src="assets/marca-dynisco.png" alt="Dynisco" height="22" /></li>
+            </ul>
+          </div>
+
+          <div class="clients reveal">
+            <p class="support__label">Algunos de nuestros clientes</p>
+            <ul class="logo-row logo-row--clients">
+              <li><img src="assets/cliente-whirlpool.png" alt="Whirlpool Corporation" height="30" /></li>
+              <li><img src="assets/cliente-sanko.png" alt="Sanko México" height="30" /></li>
+              <li><img src="assets/cliente-renova.png" alt="Renova Industrial" height="30" /></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="consejos">
+        <span class="section__num" aria-hidden="true">07</span>
+        <div class="shell">
+          <header class="section__head reveal">
+            <p class="eyebrow">07 · Consejos prácticos</p>
+            <h2>Por qué afilar las cuchillas de tu molino</h2>
+            <p class="section__lead">
+              Dos razones están detrás del polvo y los finos: cuchillas sin filo y un ajuste inadecuado
+              entre la cuchilla fija y la de rotor.
+            </p>
+          </header>
+
+          <div class="advice">
+            <article class="article reveal">
+              <p>
+                Con cuchillas más afiladas, el molino corta mejor, sobre todo con materiales suaves que
+                absorben energía, como el caucho termoplástico, el polipropileno o las películas de
+                poliolefina. Un corte más limpio evita machacar o desgarrar el material: más rendimiento,
+                menos polvo y finos, menos ruido y mayor eficiencia energética.
+              </p>
+
+              <h3>Por qué importa el afilado</h3>
+              <ul>
+                <li>Reduce los polvos y finos del material molido.</li>
+                <li>Mantiene bajos los consumos de energía.</li>
+                <li>Evita el calentamiento del material y su posible degradación.</li>
+              </ul>
+
+              <h3>Puntos clave para un buen molido</h3>
+              <ul>
+                <li>Siempre afilar con refrigerante; de lo contrario se pierde la dureza de las cuchillas.</li>
+                <li>Ajustar la temperatura de corte entre .009 y .012.</li>
+                <li>Respetar los ángulos de corte.</li>
+                <li>Respetar los torques de la tornillería.</li>
+                <li>
+                  Verificar que no tengan:
+                  <ul>
+                    <li>quebraduras</li>
+                    <li>cuarteaduras</li>
+                    <li>estrelladas</li>
+                    <li>deformadas</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h3>Los finos</h3>
+              <ul>
+                <li>Producen variación en el proceso de plastificación.</li>
+                <li>Tapan filtros de cargadores y secadores.</li>
+                <li>Generan piel de serpiente en tuberías de vacío.</li>
+                <li>Ensucian la planta.</li>
+                <li>Generan partes defectuosas o cosméticamente inaceptables.</li>
+              </ul>
+              <p class="article__note">
+                En resumen, altos costos de mantenimiento para los equipos periféricos y de producción.
+                Todo por un simple molino.
+              </p>
+            </article>
+
+            <aside class="aside reveal" style="--d: 140ms">
+              <p class="aside__label">Servicio relacionado</p>
+              <h3>Afilado de cuchillas</h3>
+              <p>Con refrigerante, ángulos correctos y verificación de la cuchilla antes de montarla.</p>
+              <a class="link-arrow" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20el%20afilado%20de%20cuchillas." target="_blank" rel="noopener">
+                Solicitar afilado
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="aside__phone" href="tel:+528121103298">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                81 2110 3298
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contacto">
+        <span class="section__num section__num--dark" aria-hidden="true">08</span>
+        <div class="shell contact__grid">
+          <div class="reveal">
+            <p class="eyebrow">08 · Contacto</p>
+            <h2>Hablemos de tu planta</h2>
+            <p class="contact__lead">
+              Cuéntanos qué equipo tienes y qué necesita. Atendemos desde Apodaca, Nuevo León.
+            </p>
+            <div class="contact__actions">
+              <a class="btn btn--primary" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20de%20mantenimiento%20para%20mi%20planta." target="_blank" rel="noopener">
+                Escribir por WhatsApp
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn--ghost" href="https://t.me/MaquiplastComercialBot" target="_blank" rel="noopener">Escribir por Telegram</a>
+              <a class="btn btn--ghost" href="tel:+528121103298">
+                Llamar 81 2110 3298
+              </a>
+            </div>
+          </div>
+
+          <dl class="contact__rows reveal" style="--d: 120ms">
+            <div class="contact__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>Dirección</dt>
+              <dd>Mariano Matamoros 714, Centro<br />Apodaca, N.L., C.P. 66600</dd>
+            </div>
+            <div class="contact__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>Teléfono</dt>
+              <dd><a href="tel:+528121103298">81 2110 3298</a></dd>
+            </div>
+            <div class="contact__row">
+              <dt><svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</dt>
+              <dd><a href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20de%20mantenimiento%20para%20mi%20planta." target="_blank" rel="noopener">81 8029 8606</a></dd>
+            </div>
+            <div class="contact__row">
+              <dt><svg class="icon icon--fill" aria-hidden="true"><use href="#i-telegram" /></svg>Telegram</dt>
+              <dd><a href="https://t.me/MaquiplastComercialBot" target="_blank" rel="noopener">@MaquiplastComercialBot</a></dd>
+            </div>
+            <div class="contact__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Correo</dt>
+              <dd><a href="mailto:soporte@maquiplast.com">soporte@maquiplast.com</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="shell map-block reveal">
+          <div class="map-block__head">
+            <div>
+              <p class="eyebrow">Ubicación</p>
+              <h3 class="map-block__title">Mariano Matamoros 714, Centro<br />Apodaca, N.L., C.P. 66600</h3>
+            </div>
+            <a
+              class="btn btn--ghost btn--sm"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Mariano+Matamoros+714%2C+Centro%2C+Apodaca%2C+N.L.%2C+66600"
+              target="_blank"
+              rel="noopener"
+            >
+              Cómo llegar
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+          <div class="map-block__frame">
+            <div
+              class="map-canvas"
+              id="map"
+              role="region"
+              aria-label="Mapa de ubicación de Maquiplast en Mariano Matamoros 714, Centro, Apodaca, N.L."
+            ></div>
+            <noscript>
+              <a
+                class="map-fallback"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Mariano+Matamoros+714%2C+Centro%2C+Apodaca%2C+N.L.%2C+66600"
+                target="_blank"
+                rel="noopener"
+                >Ver ubicación en Google Maps</a
+              >
+            </noscript>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="shell footer__inner">
+            <div class="footer__brand">
+              <span class="footer__name">Maquiplast</span>
+              <span class="footer__legal">Maquinaria Plástica y Afilados S.A. de C.V.</span>
+            </div>
+            <nav class="footer__nav" aria-label="Secciones del pie">
+              <a href="#servicios">Servicios</a>
+              <a href="#refacciones">Refacciones</a>
+              <a href="#instalacion">Instalación</a>
+              <a href="#contacto">Contacto</a>
+            </nav>
+            <p class="footer__copy">© <span id="year">2026</span> Maquiplast</p>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Volver al inicio de la página">
+      <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg>
+    </button>
+
+    <a class="wa-fab" href="https://wa.me/528180298606?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20de%20mantenimiento%20para%20mi%20planta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 81 8029 8606">
+      <svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+    </a>
+    <a class="tg-fab" href="https://t.me/MaquiplastComercialBot" target="_blank" rel="noopener" aria-label="Escribir al agente comercial por Telegram">
+      <svg class="icon icon--fill" aria-hidden="true"><use href="#i-telegram" /></svg>
+    </a>
+
+    <script src="assets/vendor/leaflet.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
