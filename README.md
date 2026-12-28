@@ -50,8 +50,8 @@ desde Google Fonts.
 - Comparador antes/después del molino: arrastra el control; funciona con teclado y táctil.
 - Mapa interactivo en la sección de contacto con Leaflet y OpenStreetMap, sin API key: marcador propio,
   zoom y arrastre; se carga al acercarse a la sección y lleva la atribución visible.
-- Botón de volver arriba en la esquina inferior izquierda, con el mismo comportamiento que las burbujas
-  de WhatsApp y Telegram: siempre visibles, mismo tamaño, elevación al pasar el puntero y scroll suave.
+- Botón de volver arriba en la esquina inferior izquierda, con el mismo comportamiento que la burbuja
+  de Telegram: siempre visible, mismo tamaño, elevación al pasar el puntero y scroll suave.
 - Inclinación suave de la tarjeta de refacciones con el puntero; focos de color al pasar sobre
   servicios y botones.
 - Todo se apaga con `prefers-reduced-motion: reduce`; las imágenes se cargan en diferido.
@@ -63,12 +63,11 @@ representación de AEC, Eurotherm y Dynisco; soporte a Sterling, Cumberland, AEC
 Whirlpool, Sanko y Renova Industrial; guía de afilado. Se corrigieron erratas del original
 (“transpore” → transporte) y se estructuró el texto sin inventar servicios, cifras ni clientes.
 
-Los botones de servicio abren WhatsApp al **81 8029 8606** con un mensaje ya escrito según el tema (servicio, mantenimiento, refacciones, instalación o afilado). Las burbujas flotantes abren WhatsApp o Telegram, y las acciones de contacto y el menú móvil ofrecen ambos canales. También hay llamada (`tel:`) y correo (`mailto:`) como alternativas. No hay formularios falsos ni backend.
+Los botones de servicio, la burbuja flotante, las acciones de contacto y el menú móvil abren Telegram: **@MaquiplastComercialBot** (https://t.me/MaquiplastComercialBot). También hay llamada (`tel:`) y correo (`mailto:`) como alternativas. No hay formularios falsos ni backend.
 
 ## Contacto
 
-- WhatsApp: 81 8029 8606 (botones del sitio y botón flotante).
-- Telegram: @MaquiplastComercialBot (burbuja flotante, contacto y menú móvil; https://t.me/MaquiplastComercialBot).
+- Telegram: @MaquiplastComercialBot (botones del sitio, burbuja flotante, contacto y menú móvil; https://t.me/MaquiplastComercialBot).
 - Teléfono: 81 2110 3298.
 - Correo: soporte@maquiplast.com.
 - Ubicación: Mariano Matamoros 714, Centro, Apodaca, N.L., C.P. 66600, con mapa interactivo

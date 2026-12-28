@@ -119,7 +119,7 @@ if (hero && finePointer && !reducesMotion) {
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
 
-/* volver arriba, como las burbujas de contacto */
+/* volver arriba, como la burbuja de Telegram */
 
 const toTop = document.getElementById('toTop');
 

@@ -1716,11 +1716,11 @@ h2 {
   font-size: 11px;
 }
 
-/* ---------- burbujas de contacto ---------- */
+/* ---------- burbuja de Telegram ---------- */
 
-.wa-fab,
 .tg-fab {
   position: fixed;
+  right: 20px;
   bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 70;
   display: grid;
@@ -1728,34 +1728,21 @@ h2 {
   width: 54px;
   height: 54px;
   border-radius: 50%;
+  background: #229ed9;
   color: #fff;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.wa-fab {
-  right: 20px;
-  background: #25d366;
-}
-
-.tg-fab {
-  right: 20px;
-  bottom: calc(20px + 54px + 12px + env(safe-area-inset-bottom));
-  background: #229ed9;
-}
-
-.wa-fab:hover,
 .tg-fab:hover {
   transform: translateY(-2px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
 }
 
-.wa-fab:active,
 .tg-fab:active {
   transform: scale(0.97);
 }
 
-.wa-fab .icon,
 .tg-fab .icon {
   width: 28px;
   height: 28px;
@@ -1992,20 +1979,11 @@ h2 {
     gap: 16px;
   }
 
-  .wa-fab,
   .tg-fab {
+    right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom));
     width: 50px;
     height: 50px;
-  }
-
-  .wa-fab {
-    right: 16px;
-  }
-
-  .tg-fab {
-    right: 16px;
-    bottom: calc(16px + 50px + 10px + env(safe-area-inset-bottom));
   }
 
   .to-top {
@@ -2061,7 +2039,6 @@ h2 {
   .brand-card,
   .link-arrow .icon,
   .logo-tile,
-  .wa-fab,
   .tg-fab,
   .to-top,
   .nav a::after {
